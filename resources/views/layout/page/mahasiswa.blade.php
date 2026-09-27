@@ -44,12 +44,27 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
-            <a href="#" class="navbar-brand fw-bold d-flex align-items-center gap-2">
+            <a href="{{ url('/') }}" class="navbar-brand fw-bold d-flex align-items-center gap-2">
                 <i class="bi bi-mortarboard-fill fs-4"></i> Unpam - Profile Mahasiswa
             </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="{{ url('/') }}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url('/mahasiswa') }}" class="nav-link active">Profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url('/about') }}" class="nav-link">About</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
-
     <!-- Main Content -->
     <div class="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
         <div class="col-12 col-md-8 col-lg-5">

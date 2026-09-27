@@ -17,6 +17,6 @@ class MahasiswaController extends Controller
             'email' => 'salmanfauzie46@gmail.com',
             'status'=> 'aktif',
         ];
-        return view('mahasiswa', compact('mahasiswa'));
+        return view('layout.page.mahasiswa', compact('mahasiswa'));
     }
 }
