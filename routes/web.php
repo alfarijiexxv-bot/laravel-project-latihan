@@ -4,15 +4,11 @@ use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('layout.app');
+    return view('page.home');
 });
 
-Route::get('/profile', function () {
-    return view('layout.page.profil');
-});
+Route::get('/profile', [MahasiswaController::class, 'index']);
 
 Route::get('/about', function () {
-    return view('layout.page.about');
+    return view('page.about');
 });
-
-Route::get('/mahasiswa', [MahasiswaController::class, 'index']);

@@ -11,12 +11,13 @@ class MahasiswaController extends Controller
     {
         $mahasiswa = [
             'nim' => '251011700456',
-            'nama'=> 'salman',
+            'nama' => 'salman',
             'jurusan' => 'Sistem Informasi',
-            'kampus'=> 'Universitas Pamulang',
+            'kampus' => 'Universitas Pamulang',
             'email' => 'salmanfauzie46@gmail.com',
-            'status'=> 'aktif',
+            'status' => 'aktif',
         ];
-        return view('layout.page.mahasiswa', compact('mahasiswa'));
+
+        return view('page.profile', compact('mahasiswa'));
     }
 }
