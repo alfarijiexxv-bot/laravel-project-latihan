@@ -4,6 +4,7 @@
         <ul class="navbar-nav flex-row gap-3 ms-auto">
             <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('/profile') }}">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url('/project') }}">Project</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url('/about') }}">About</a></li>
         </ul>
     </div>
