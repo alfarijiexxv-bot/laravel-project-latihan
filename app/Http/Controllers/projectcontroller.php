@@ -8,7 +8,7 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Project::all();
+        $projects = Project::latest()->paginate(3);
 
         return view('page.project', compact('projects'));
     }
