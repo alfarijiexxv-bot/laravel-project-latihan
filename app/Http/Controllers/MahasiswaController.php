@@ -10,11 +10,11 @@ class MahasiswaController extends Controller
     public function index()
     {
         $mahasiswa = [
-            'nim' => '251011700456',
-            'nama' => 'salman',
+            'nim' => '251011701261',
+            'nama' => 'muhamad alfaridzi',
             'jurusan' => 'Sistem Informasi',
             'kampus' => 'Universitas Pamulang',
-            'email' => 'salmanfauzie46@gmail.com',
+            'email' => 'alfaridzi1246@gmail.com',
             'status' => 'aktif',
         ];
 

@@ -5,7 +5,7 @@
 @section('content')
 <div class="container flex-grow-1 py-4">
     <div class="mb-4 text-center">
-        <h3>Portofolio Project</h3>
+        <h3>prtofolio Project</h3>
         <p class="text-muted">Daftar project yang pernah dikerjakan oleh mahasiswa</p>
     </div>
 
