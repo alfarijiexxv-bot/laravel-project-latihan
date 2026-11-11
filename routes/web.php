@@ -39,5 +39,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         return view('admin.dashboard');
     })->name('dashboard');
 
+    // Route PDF harus di atas resource
+    Route::get('projects/pdf', [AdminProjectController::class, 'pdf'])->name('projects.pdf');
+
     Route::resource('projects', AdminProjectController::class)->except('show');
 });

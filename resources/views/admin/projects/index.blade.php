@@ -6,8 +6,12 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="mb-0">Data Project</h4>
-            <a href="{{ route('admin.projects.create') }}" class="btn btn-primary btn-sm">+ Tambah Project</a>
+            <h4 class="mb-0">Data Projects</h4>
+            <div>
+                <a href="{{ route('admin.projects.create') }}" class="btn btn-primary btn-sm">Tambah Project</a>
+                <a href="{{ route('admin.projects.pdf') }}" target="_blank" class="btn btn-danger btn-sm">Cetak PDF</a>
+                <a href="{{ route('admin.projects.pdf', ['download' => 1]) }}" class="btn btn-success btn-sm">Download PDF</a>
+            </div>
         </div>
 
         <table id="tabelProject" class="table table-bordered align-middle">

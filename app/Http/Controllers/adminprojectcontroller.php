@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class AdminProjectController extends Controller
@@ -70,6 +71,21 @@ class AdminProjectController extends Controller
 
         return redirect()->route('admin.projects.index')
             ->with('success', 'Project berhasil dihapus.');
+    }
+
+    public function pdf(Request $request)
+    {
+        $projects = Project::orderBy('id')->get();
+
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
+            ->setPaper('a4', 'portrait');
+
+        // ?download=1 -> langsung terunduh, tanpa itu -> dibuka di browser
+        if ($request->boolean('download')) {
+            return $pdf->download('laporan-project.pdf');
+        }
+
+        return $pdf->stream('laporan-project.pdf');
     }
 
     private function uploadImage($file): string
