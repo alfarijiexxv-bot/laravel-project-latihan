@@ -45,7 +45,8 @@
             </form>
 
             <hr>
-            <p class="text-center text-muted small mb-0">Demo Login : admin1@gmail.com / admin1</p>
+            <p class="text-center text-muted small mb-2">Demo Login : admin1@gmail.com / admin1</p>
+            <p class="text-center small mb-0"><a href="{{ route('login') }}">Login sebagai user</a></p>
         </div>
     </div>
 </body>

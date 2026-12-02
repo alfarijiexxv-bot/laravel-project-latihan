@@ -10,12 +10,16 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin1@gmail.com'],
-            [
-                'name'     => 'Administrator',
-                'password' => Hash::make('admin1'),
-            ]
-        );
+        $this->buat('Administrator', 'admin1@gmail.com', 'admin1', 'admin');
+        $this->buat('User Demo', 'user@example.com', 'password', 'user');
+    }
+
+    private function buat(string $name, string $email, string $password, string $role): void
+    {
+        $u = User::firstOrNew(['email' => $email]);
+        $u->name     = $name;
+        $u->password = Hash::make($password);
+        $u->role     = $role;
+        $u->save();
     }
 }
