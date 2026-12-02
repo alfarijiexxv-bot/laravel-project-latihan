@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\ProjectApiController;
+use App\Http\Controllers\Api\UserApiController;
+use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
 
 // Tanpa token
@@ -18,4 +20,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/projects', [ProjectApiController::class, 'store']);
     Route::put('/projects/{project}', [ProjectApiController::class, 'update']);
     Route::delete('/projects/{project}', [ProjectApiController::class, 'destroy']);
+
+    // CRUD users: token + role admin
+    Route::middleware(AdminOnly::class)->group(function () {
+        Route::get('/users', [UserApiController::class, 'index']);
+        Route::get('/users/{user}', [UserApiController::class, 'show']);
+        Route::post('/users', [UserApiController::class, 'store']);
+        Route::put('/users/{user}', [UserApiController::class, 'update']);
+        Route::delete('/users/{user}', [UserApiController::class, 'destroy']);
+    });
 });

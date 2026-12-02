@@ -46,6 +46,13 @@ Route::prefix('admin')->name('admin.')
             return view('admin.dashboard');
         })->name('dashboard');
 
+        // Data Users (AJAX): token dibuat tiap halaman dibuka
+        Route::get('users', function () {
+            return view('admin.users', [
+                'apiToken' => auth()->user()->createToken('ajax-token')->plainTextToken,
+            ]);
+        })->name('users');
+
         // Route PDF harus di atas resource
         Route::get('projects/pdf', [AdminProjectController::class, 'pdf'])->name('projects.pdf');
 

@@ -26,7 +26,7 @@ class AuthController extends Controller
             return $this->redirectByRole();
         }
 
-        return view('page.auth.register');
+        return view('page.auth.login');
     }
 
     public function login(Request $request)

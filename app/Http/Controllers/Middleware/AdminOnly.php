@@ -10,11 +10,9 @@ class AdminOnly
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless(
-            $request->user() && $request->user()->role === 'admin',
-            403,
-            'Hanya admin yang boleh mengakses halaman ini.'
-        );
+        if (! $request->user() || $request->user()->role !== 'admin') {
+            abort(403, 'Akses khusus admin.');
+        }
 
         return $next($request);
     }
