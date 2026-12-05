@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container py-5 text-center">
-    <h1 class="display-4 mb-4">Hii, saya Muhamad salman fauzie</h1>
+    <h1 class="display-4 mb-4">Hii, saya Muhamad alfaridzi</h1>
 
     <img src="{{ asset('images/profile.jpg') }}" alt="Foto Profil"
          class="rounded-circle mb-4"
